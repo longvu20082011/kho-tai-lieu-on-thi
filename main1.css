@@ -1,0 +1,225 @@
+:root {
+    --hcmue-blue: #004A8F;
+    --hcmue-blue-dark: #003366;
+    --hcmue-red: #CE1126;
+    --border-color: #cbd5e1;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #e2e8f0 0%, #dbeafe 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-container {
+    background: #ffffff;
+    width: 100%;
+    max-width: 440px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 74, 143, 0.15);
+    overflow: hidden;
+    border: 1px solid rgba(0, 74, 143, 0.1);
+}
+
+.brand-bar {
+    height: 6px;
+    background: linear-gradient(90deg, var(--hcmue-blue) 70%, var(--hcmue-red) 30%);
+}
+
+.login-form {
+    padding: 32px 30px;
+}
+
+/* Avatar khóa cứng hoàn toàn */
+.avatar-section {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 14px;
+    cursor: default;
+}
+
+.avatar-wrapper,
+.avatar-wrapper * {
+    cursor: default !important;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.avatar-wrapper {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid var(--hcmue-blue);
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 74, 143, 0.15);
+}
+
+.avatar-wrapper svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.form-title {
+    text-align: center;
+    color: var(--hcmue-blue);
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 14px;
+    gap: 12px;
+}
+
+.input-group label {
+    width: 85px;
+    font-weight: 600;
+    color: var(--hcmue-blue-dark);
+    font-size: 15px;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-group input:focus {
+    border-color: var(--hcmue-blue);
+    box-shadow: 0 0 0 3px rgba(0, 74, 143, 0.12);
+}
+
+.input-group input.input-error {
+    border-color: var(--hcmue-red);
+}
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper input {
+    padding-right: 52px;
+}
+
+.toggle-btn {
+    position: absolute;
+    right: 8px;
+    background: none;
+    border: none;
+    color: var(--hcmue-blue);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.toggle-btn:hover {
+    color: var(--hcmue-red);
+}
+
+.error-message {
+    display: none;
+    margin-left: 97px;
+    margin-top: -6px;
+    margin-bottom: 12px;
+    color: var(--hcmue-red);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.error-message.visible {
+    display: block;
+}
+
+.btn-signin {
+    width: 100%;
+    margin-top: 6px;
+    padding: 11px;
+    background-color: var(--hcmue-blue);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-signin:hover {
+    background-color: var(--hcmue-red);
+}
+
+.btn-signin:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Nút chuyển nhanh tới index3.html */
+.btn-lobby {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #ffffff;
+    color: var(--hcmue-blue);
+    border: 2px solid var(--hcmue-blue);
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-lobby:hover {
+    background-color: #eff6ff;
+    border-color: var(--hcmue-red);
+    color: var(--hcmue-red);
+}
+
+.form-links {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-links a {
+    text-decoration: none;
+    font-size: 14px;
+    color: var(--hcmue-blue);
+    transition: color 0.2s;
+}
+
+.form-links a:hover {
+    color: var(--hcmue-red);
+    text-decoration: underline;
+}
+
+.form-links .signup-link {
+    font-weight: 700;
+}

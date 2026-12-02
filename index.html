@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kho Tài Liệu Ôn Thi</title>
+    
+    <!-- Tối ưu Google Search (SEO) -->
+    <meta name="description" content="Kho tài liệu và đề thi thử THPT Quốc gia, IELTS, Đánh giá năng lực (VACT) miễn phí. Luyện đề theo chuyên đề và tích lũy XP thăng cấp học tập.">
+    <meta name="keywords" content="kho tài liệu, đề thi THPTQG, tài liệu IELTS, đề thi thử VACT, ôn thi đại học">
+    <meta name="robots" content="index, follow">
+
+    <!-- Hiển thị đẹp khi chia sẻ link qua Zalo / Facebook -->
+    <meta property="og:title" content="Kho Tài Liệu Ôn Thi - THPT, IELTS, VACT">
+    <meta property="og:description" content="Hệ thống tổng hợp đề thi thử THPTQG, IELTS, VACT theo từng môn học và chuyên đề.">
+    <meta property="og:type" content="website">
+
+    <!-- Favicon biểu tượng trên tab trình duyệt -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23004A8F'/%3E%3Cpath d='M16 20h14a4 4 0 0 1 4 4v22a3 3 0 0 0-3-3H16V20zm32 0H34a4 4 0 0 0-4 4v22a3 3 0 0 1 3-3h15V20z' fill='%23ffffff'/%3E%3Ccircle cx='48' cy='16' r='6' fill='%23CE1126'/%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="main3.css">
+</head>
+</head>
+<body>
+    <!-- Dải nhận diện màu sắc trên cùng -->
+    <div class="hcmue-top-strip"></div>
+
+    <div class="lobby-screen">
+        <!-- Header: KHO TÀI LIỆU bên trái, khu vực Tài khoản bên phải -->
+        <header class="top-header">
+            <div class="title-block">
+                <span class="badge-hcmue">STUDY PORTAL</span>
+                <h1 class="main-title">KHO TÀI LIỆU</h1>
+            </div>
+
+            <!-- Hiển thị khi CHƯA đăng nhập -->
+            <div id="guestControls" class="user-controls">
+                <a href="signin.html" class="btn-auth-guest btn-guest-login">Đăng nhập</a>
+                <a href="signup.html" class="btn-auth-guest btn-guest-signup">Đăng ký</a>
+            </div>
+
+            <!-- Hiển thị khi ĐÃ đăng nhập -->
+            <div id="loggedInControls" class="user-controls hidden">
+                <div class="user-profile-pill">
+                    <div class="user-meta-col">
+                        <div class="welcome-text">
+                            <span class="welcome-label">Welcome,</span>
+                            <span id="displayUserName" class="user-name">Học sinh</span>
+                        </div>
+
+                        <!-- Cấp bậc & Thanh XP -->
+                        <div class="rank-xp-row">
+                            <span id="userRankBadge" class="rank-badge">Tân thủ</span>
+                            <div class="xp-bar-track" title="Tiến độ thăng cấp">
+                                <div id="xpBarFill" class="xp-bar-fill" style="width: 10%;"></div>
+                            </div>
+                            <span id="userXpText" class="xp-text">0 XP</span>
+                        </div>
+                    </div>
+
+                    <!-- Khung Avatar bấm để check hoặc đổi ảnh -->
+                    <button type="button" id="avatarTrigger" class="avatar-btn" title="Bấm để xem hồ sơ XP hoặc đổi ảnh đại diện">
+                        <img id="avatarImage" class="avatar-img hidden" alt="Avatar người dùng">
+                        <svg id="defaultAvatarSvg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <rect width="100" height="100" fill="#dfe3ee"/>
+                            <circle cx="50" cy="36" r="18" fill="#ffffff"/>
+                            <path d="M18 92 C18 66, 82 66, 82 92 Z" fill="#ffffff"/>
+                        </svg>
+                        <span class="avatar-edit-badge">✎</span>
+                    </button>
+                </div>
+
+                <button type="button" id="logoutBtn" class="btn-logout">Đăng xuất</button>
+            </div>
+        </header>
+
+        <!-- Thanh tìm kiếm nhanh môn học / chuyên đề -->
+        <div class="search-bar-wrapper">
+            <input
+                type="text"
+                id="quickSearchInput"
+                class="search-input"
+                placeholder="Tìm nhanh môn học hoặc chuyên đề (VD: Toán, Oxyz, Tin học, Listening, VACT)..."
+            >
+            <button type="button" id="clearSearchBtn" class="btn-clear-search hidden">Xóa</button>
+        </div>
+
+        <!-- Khu vực 3 khối danh mục chính -->
+        <main class="category-stage">
+            <div class="top-row">
+                <button type="button" class="cat-card card-thpt" data-category="THPT">
+                    THPT
+                </button>
+
+                <button type="button" class="cat-card card-ielts" data-category="IELTS">
+                    IELTS
+                </button>
+            </div>
+
+            <div class="bottom-row">
+                <button type="button" class="cat-card card-vact" data-category="VACT">
+                    VACT
+                </button>
+            </div>
+        </main>
+
+        <!-- Bảng hiển thị môn học & danh sách đề -->
+        <section id="resourcePanel" class="resource-panel hidden">
+            <div class="panel-header">
+                <div>
+                    <h2 id="panelTitle">Danh mục tài liệu</h2>
+                    <p id="panelSubtext" class="panel-subtext">Chọn một môn bên dưới để xem danh sách đề luyện tập (Đăng nhập để mở đề & nhận +20 XP)</p>
+                </div>
+                <button type="button" id="closePanelBtn" class="btn-close-panel">Đóng</button>
+            </div>
+
+            <!-- Danh sách các môn học -->
+            <div id="panelContent" class="panel-grid"></div>
+
+            <!-- Khung danh sách đề của môn đang chọn -->
+            <div id="examListBox" class="exam-list-box hidden">
+                <div class="exam-list-header">
+                    <h3 id="examSubjectTitle">Danh sách đề luyện tập</h3>
+                    <button type="button" id="backToSubjectsBtn" class="btn-back-subjects">← Quay lại danh sách môn</button>
+                </div>
+                <div id="examItemsContainer" class="exam-items-grid"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Hộp thoại Check hồ sơ XP / Thay đổi Avatar -->
+    <div id="avatarModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <div class="modal-brand-bar"></div>
+            <h3 class="modal-title">Hồ sơ học sinh</h3>
+
+            <div class="avatar-preview-large">
+                <img id="modalAvatarImg" class="avatar-img hidden" alt="Xem trước avatar">
+                <svg id="modalDefaultSvg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect width="100" height="100" fill="#dfe3ee"/>
+                    <circle cx="50" cy="36" r="18" fill="#ffffff"/>
+                    <path d="M18 92 C18 66, 82 66, 82 92 Z" fill="#ffffff"/>
+                </svg>
+            </div>
+
+            <p id="modalUserInfo" class="modal-user-meta"></p>
+            <p id="modalRankDetail" class="modal-rank-detail"></p>
+
+            <input type="file" id="avatarFileInput" accept="image/*" class="hidden">
+
+            <div class="modal-actions">
+                <button type="button" id="chooseAvatarBtn" class="btn-primary">Đổi ảnh từ máy</button>
+                <button type="button" id="resetAvatarBtn" class="btn-secondary">Về mặc định</button>
+                <button type="button" id="closeAvatarModalBtn" class="btn-danger">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script3.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Ký Tài Khoản</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23004A8F'/%3E%3Cpath d='M16 20h14a4 4 0 0 1 4 4v22a3 3 0 0 0-3-3H16V20zm32 0H34a4 4 0 0 0-4 4v22a3 3 0 0 1 3-3h15V20z' fill='%23ffffff'/%3E%3Ccircle cx='48' cy='16' r='6' fill='%23CE1126'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="main2.css">
+    <!-- Thư viện EmailJS gửi mã OTP thật -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+    <div class="signup-container">
+        <div class="brand-bar"></div>
+        <div class="header-bar">
+            <h2>Sign up</h2>
+            <p class="subtitle">Hệ thống đăng ký thông tin học tập HCMUE</p>
+        </div>
+
+        <form id="signupForm" novalidate>
+            <!-- Full name -->
+            <div class="form-group">
+                <label for="fullname">Full name</label>
+                <input type="text" id="fullname" name="fullname" placeholder="Nhập họ và tên" required>
+            </div>
+
+            <!-- Grade (10, 11, 12) -->
+            <div class="form-group">
+                <label for="grade">Grade</label>
+                <select id="grade" name="grade" required>
+                    <option value="">-- Chọn khối lớp --</option>
+                    <option value="10">Lớp 10</option>
+                    <option value="11">Lớp 11</option>
+                    <option value="12">Lớp 12</option>
+                </select>
+            </div>
+
+            <!-- Username -->
+            <div class="form-group">
+                <label for="regUsername">username</label>
+                <input type="text" id="regUsername" name="username" placeholder="Nhập tên đăng nhập" required>
+            </div>
+
+            <!-- Password (ẩn / hiện) -->
+            <div class="form-group">
+                <label for="regPassword">Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="regPassword" name="password" placeholder="Nhập mật khẩu" required>
+                    <button type="button" id="toggleRegPassword" class="toggle-btn">Hiện</button>
+                </div>
+            </div>
+
+            <!-- Birthday (DD/MM/YYYY tự động chia vạch) -->
+            <div class="form-group">
+                <label for="birthday">Birthday</label>
+                <input type="text" id="birthday" name="birthday" placeholder="DD/MM/YYYY" maxlength="10" inputmode="numeric" required>
+            </div>
+
+            <!-- School (Selection) -->
+            <div class="form-group">
+                <label for="school">School</label>
+                <select id="school" name="school" required>
+                    <option value="">-- Chọn trường của bạn --</option>
+                    <option value="HCMUE">Trường Đại học Sư phạm TP.HCM (HCMUE)</option>
+                    <option value="THPT_Chuyen">Trường THPT Chuyên / Thực hành Sư phạm</option>
+                    <option value="THPT_Khac">Trường THPT khác</option>
+                    <option value="DH_Khac">Trường Đại học / Cao đẳng khác</option>
+                </select>
+            </div>
+
+            <!-- Phone number -->
+            <div class="form-group">
+                <label for="phone">Phone number</label>
+                <input type="tel" id="phone" name="phone" placeholder="Nhập đủ 10 số điện thoại" maxlength="10" inputmode="numeric" required>
+            </div>
+
+            <!-- Email (nhập đúng định dạng mới hiện ô OTP) -->
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Nhập email để nhận mã OTP" required>
+            </div>
+
+            <!-- Ô nhập & gửi OTP code (ẩn mặc định) -->
+            <div class="form-group hidden" id="otpGroup">
+                <label for="otpCode">OTP code</label>
+                <div class="otp-row">
+                    <input type="text" id="otpCode" name="otpCode" placeholder="Nhập mã 6 số từ Email" maxlength="6" inputmode="numeric" required>
+                    <button type="button" id="sendOtpBtn" class="btn-refresh">Gửi mã OTP</button>
+                </div>
+            </div>
+
+            <!-- Thông báo lỗi / trạng thái -->
+            <p id="signupMessage" class="form-message" aria-live="polite"></p>
+
+            <!-- Nút Sign up -->
+            <button type="submit" id="submitSignupBtn" class="btn-signup">Sign up</button>
+
+            <!-- Duy nhất liên kết này mới quay về trang sign in.html -->
+            <div class="back-link">
+                Đã có tài khoản? <a href="signin.html">Sign in</a>
+            </div>
+        </form>
+    </div>
+
+    <script type="module" src="script2.js"></script>
+</body>
+</html>

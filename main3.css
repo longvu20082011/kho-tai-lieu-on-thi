@@ -1,0 +1,679 @@
+:root {
+    --hcmue-blue: #004A8F;
+    --hcmue-blue-dark: #003366;
+    --hcmue-red: #CE1126;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    width: 100%;
+    background:
+        radial-gradient(circle at 12% 18%, rgba(0, 74, 143, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(206, 17, 38, 0.10) 0%, transparent 40%),
+        linear-gradient(135deg, #eef4fb 0%, #dbeafe 100%);
+    color: #1e293b;
+    display: flex;
+    flex-direction: column;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.hcmue-top-strip {
+    height: 7px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--hcmue-blue) 70%, var(--hcmue-red) 30%);
+    flex-shrink: 0;
+}
+
+.lobby-screen {
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 20px 44px 36px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.top-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 10px;
+}
+
+.title-block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.badge-hcmue {
+    display: inline-block;
+    width: fit-content;
+    background-color: var(--hcmue-blue);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 3px 10px;
+    border-radius: 4px;
+}
+
+.main-title {
+    font-size: clamp(30px, 3.2vw, 44px);
+    font-weight: 900;
+    color: var(--hcmue-blue);
+    letter-spacing: 1.5px;
+    line-height: 1.1;
+}
+
+.user-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-profile-pill {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #ffffff;
+    padding: 8px 12px 8px 18px;
+    border-radius: 50px;
+    border: 2px solid var(--hcmue-blue);
+    box-shadow: 0 6px 16px rgba(0, 74, 143, 0.12);
+}
+
+.user-meta-col {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.welcome-text {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.welcome-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.user-name {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--hcmue-blue);
+    max-width: 230px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Cấp bậc & Thanh XP */
+.rank-xp-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.rank-badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 12px;
+    background-color: #e0f2fe;
+    color: var(--hcmue-blue-dark);
+    border: 1px solid rgba(0, 74, 143, 0.25);
+    white-space: nowrap;
+}
+
+.rank-badge.rank-pro {
+    background-color: #fee2e2;
+    color: var(--hcmue-red);
+    border-color: rgba(206, 17, 38, 0.3);
+}
+
+.xp-bar-track {
+    width: 82px;
+    height: 7px;
+    background-color: #e2e8f0;
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.xp-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--hcmue-blue), var(--hcmue-red));
+    border-radius: 99px;
+    transition: width 0.35s ease;
+}
+
+.xp-text {
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+}
+
+/* Avatar */
+.avatar-btn {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2.5px solid var(--hcmue-blue);
+    background: #dfe3ee;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.avatar-btn:hover {
+    transform: scale(1.06);
+    border-color: var(--hcmue-red);
+}
+
+.avatar-btn svg,
+.avatar-btn .avatar-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+.avatar-edit-badge {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: var(--hcmue-red);
+    color: #ffffff;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #ffffff;
+}
+
+.btn-logout {
+    padding: 11px 18px;
+    background-color: #ffffff;
+    color: var(--hcmue-red);
+    border: 2px solid var(--hcmue-red);
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(206, 17, 38, 0.12);
+    transition: all 0.2s ease;
+}
+
+.btn-logout:hover {
+    background-color: var(--hcmue-red);
+    color: #ffffff;
+}
+
+/* Thanh tìm kiếm nhanh */
+.search-bar-wrapper {
+    width: 100%;
+    max-width: 1123px;
+    margin: 0 auto 3px;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-input {
+    width: 100%;
+    padding: 10px 70px 10px 16px;
+    border: 2px solid rgba(0, 74, 143, 0.28);
+    border-radius: 10px;
+    background-color: #ffffff;
+    font-size: 14px;
+    color: #1e293b;
+    outline: none;
+    box-shadow: 0 4px 12px rgba(0, 74, 143, 0.06);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+    border-color: var(--hcmue-blue);
+    box-shadow: 0 0 0 3px rgba(0, 74, 143, 0.14);
+}
+
+.btn-clear-search {
+    position: absolute;
+    right: 10px;
+    background-color: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-clear-search:hover {
+    background-color: var(--hcmue-red);
+    color: #ffffff;
+    border-color: var(--hcmue-red);
+}
+
+/* Khu vực 3 ô THPT - IELTS - VACT */
+.category-stage {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 3px;
+    padding: 6px 0 10px;
+}
+
+.top-row {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+}
+
+.bottom-row {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.cat-card {
+    width: 48%;
+    max-width: 560px;
+    height: clamp(180px, 25vh, 240px);
+    border: none;
+    border-radius: 12px;
+    font-size: clamp(48px, 5vw, 76px);
+    font-weight: 900;
+    letter-spacing: 4px;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(0, 35, 80, 0.16);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.cat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(0, 35, 80, 0.24);
+    filter: brightness(1.04);
+}
+
+.card-thpt {
+    background-color: var(--hcmue-red);
+    color: var(--hcmue-blue);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.card-ielts {
+    background-color: var(--hcmue-red);
+    color: #ffffff;
+}
+
+.card-vact {
+    background-color: var(--hcmue-blue);
+    color: #ffffff;
+}
+
+/* Bảng môn học & Khung chờ đề */
+.resource-panel {
+    margin-top: 18px;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 22px 28px;
+    border-top: 5px solid var(--hcmue-blue);
+    box-shadow: 0 12px 28px rgba(0, 74, 143, 0.14);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid #e2e8f0;
+}
+
+.panel-header h2 {
+    color: var(--hcmue-blue);
+    font-size: 22px;
+}
+
+.panel-subtext {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+.btn-close-panel {
+    background-color: var(--hcmue-red);
+    color: #ffffff;
+    border: none;
+    padding: 7px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.panel-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.subject-item {
+    border: 1.5px solid #cbd5e1;
+    border-left: 5px solid var(--hcmue-blue);
+    border-radius: 8px;
+    padding: 16px 18px;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    transition: border-color 0.2s, transform 0.15s;
+}
+
+.subject-item:hover {
+    border-color: var(--hcmue-red);
+    transform: translateY(-2px);
+}
+
+.subject-tag {
+    display: inline-block;
+    width: fit-content;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--hcmue-blue);
+    background: #e0f2fe;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+}
+
+.subject-item h3 {
+    color: var(--hcmue-blue-dark);
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.subject-item p {
+    color: #475569;
+    font-size: 13.5px;
+    line-height: 1.45;
+}
+
+.btn-open-subject {
+    align-self: flex-start;
+    padding: 7px 14px;
+    background-color: var(--hcmue-blue);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-open-subject:hover {
+    background-color: var(--hcmue-red);
+}
+
+/* Danh sách đề chi tiết trong từng môn */
+.exam-list-box {
+    margin-top: 6px;
+}
+
+.exam-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.exam-list-header h3 {
+    color: var(--hcmue-blue-dark);
+    font-size: 19px;
+}
+
+.btn-back-subjects {
+    background-color: #f1f5f9;
+    border: 1.5px solid #cbd5e1;
+    color: var(--hcmue-blue);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-back-subjects:hover {
+    border-color: var(--hcmue-blue);
+    background-color: #e0f2fe;
+}
+
+.exam-items-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.exam-row-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.exam-row-info h4 {
+    color: #0f172a;
+    font-size: 15.5px;
+    margin-bottom: 4px;
+}
+
+.exam-row-info span {
+    font-size: 12.5px;
+    color: #64748b;
+}
+
+.btn-launch-exam {
+    padding: 8px 16px;
+    background-color: var(--hcmue-red);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s;
+}
+
+.btn-launch-exam:hover {
+    background-color: var(--hcmue-blue);
+}
+
+/* Modal Hồ sơ & Avatar */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    z-index: 1000;
+}
+
+.modal-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 390px;
+    border-radius: 14px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+    padding-bottom: 24px;
+}
+
+.modal-brand-bar {
+    height: 6px;
+    background: linear-gradient(90deg, var(--hcmue-blue) 70%, var(--hcmue-red) 30%);
+}
+
+.modal-title {
+    margin-top: 18px;
+    color: var(--hcmue-blue);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.avatar-preview-large {
+    width: 132px;
+    height: 132px;
+    margin: 16px auto 12px;
+    border-radius: 50%;
+    border: 4px solid var(--hcmue-blue);
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 74, 143, 0.18);
+}
+
+.avatar-preview-large svg,
+.avatar-preview-large .avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.modal-user-meta {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1e293b;
+    padding: 0 16px;
+}
+
+.modal-rank-detail {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--hcmue-blue);
+    margin-top: 4px;
+    margin-bottom: 18px;
+    padding: 0 16px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 18px;
+}
+
+.modal-actions button {
+    padding: 9px 13px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: var(--hcmue-blue);
+    color: #ffffff;
+}
+
+.btn-secondary {
+    background-color: #e2e8f0;
+    color: #1e293b;
+}
+
+.btn-danger {
+    background-color: var(--hcmue-red);
+    color: #ffffff;
+}
+
+@media (max-width: 900px) {
+    .lobby-screen {
+        padding: 18px 20px;
+    }
+
+    .top-row {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .cat-card {
+        width: 100%;
+        height: 145px;
+    }
+
+    .panel-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* Nút Đăng nhập / Đăng ký cho khách vãng lai */
+.btn-auth-guest {
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 74, 143, 0.12);
+}
+
+.btn-guest-login {
+    background-color: #ffffff;
+    color: var(--hcmue-blue);
+    border: 2px solid var(--hcmue-blue);
+}
+
+.btn-guest-login:hover {
+    background-color: var(--hcmue-blue);
+    color: #ffffff;
+}
+
+.btn-guest-signup {
+    background-color: var(--hcmue-red);
+    color: #ffffff;
+    border: 2px solid var(--hcmue-red);
+}
+
+.btn-guest-signup:hover {
+    background-color: var(--hcmue-blue);
+    border-color: var(--hcmue-blue);
+}

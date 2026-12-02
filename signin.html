@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23004A8F'/%3E%3Cpath d='M16 20h14a4 4 0 0 1 4 4v22a3 3 0 0 0-3-3H16V20zm32 0H34a4 4 0 0 0-4 4v22a3 3 0 0 1 3-3h15V20z' fill='%23ffffff'/%3E%3Ccircle cx='48' cy='16' r='6' fill='%23CE1126'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="main1.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="brand-bar"></div>
+        
+        <form id="loginForm" class="login-form">
+            <div class="avatar-section">
+                <div class="avatar-wrapper">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <rect width="100" height="100" fill="#dfe3ee"/>
+                        <circle cx="50" cy="36" r="18" fill="#ffffff"/>
+                        <path d="M18 92 C18 66, 82 66, 82 92 Z" fill="#ffffff"/>
+                    </svg>
+                </div>
+            </div>
+
+            <h2 class="form-title">Sign in</h2>
+
+            <div class="input-group">
+                <label for="username">username</label>
+                <input type="text" id="username" name="username" placeholder="Nhập tên đăng nhập" required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="password" name="password" placeholder="Nhập mật khẩu" required>
+                    <button type="button" id="togglePassword" class="toggle-btn">Hiện</button>
+                </div>
+            </div>
+
+            <p id="loginError" class="error-message" aria-live="polite"></p>
+
+            <button type="submit" class="btn-signin">Sign in</button>
+
+            <div class="form-links">
+                <a href="forgotpassword.html">Forgot password?</a>
+                <a href="signup.html" id="signUpLink" class="signup-link">Sign up</a>
+            </div>
+        </form>
+    </div>
+
+    <script type="module" src="script1.js"></script>
+</body>
+</html>
